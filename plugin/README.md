@@ -36,11 +36,13 @@ brew install gitkb/tap/gitkb
 curl -fsSL https://get.gitkb.com/install.sh | bash
 ```
 
-Both install `git-kb` with its `git-kb code` and `git-kb semantic` extensions
-(the `git-kb-code` and `git-kb-semantic` programs), which this plugin's hooks
-and MCP servers need. If `git-kb` or an extension is missing, the plugin hooks
-fail open and that MCP server does not start. Codex can still guide
-installation from the bundled skill.
+The plugin needs GitKB 1.0.0 or later with its `git-kb code` and
+`git-kb semantic` extensions (the `git-kb-code` and `git-kb-semantic`
+programs) for its guidance hooks and code and semantic MCP servers. From
+1.0.0 the install script adds both. With an install of `git-kb` alone, put
+them on `PATH` beside it from the release's `gitkb-code-<platform>.tar.gz` and
+`gitkb-semantic-<platform>.tar.gz`. A missing extension's MCP server does not
+start. Codex can still guide installation from the bundled skill.
 
 ## Optional Full KB Setup
 

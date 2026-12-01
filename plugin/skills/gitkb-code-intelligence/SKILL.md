@@ -25,7 +25,7 @@ When MCP tools are enabled, prefer the matching tools for structured output: the
 
 Raw `rg`, `grep`, `find`, and file reads are still appropriate for exact strings, logs, config, docs, generated output, snapshots, and one-off content checks.
 
-`git-kb code` and `git-kb semantic` are extensions (`git-kb-code` and `git-kb-semantic` on `PATH`), not part of core `git-kb`. If `git-kb code --help` or `git-kb semantic --help` fails, or their MCP servers did not start, fall back to raw search and offer to install them: `brew install gitkb/tap/gitkb` or `curl -fsSL https://get.gitkb.com/install.sh | bash` installs `git-kb` with both extensions.
+`git-kb code` and `git-kb semantic` are extensions (`git-kb-code` and `git-kb-semantic` on `PATH`), not part of core `git-kb`. If `git-kb code --help` or `git-kb semantic --help` fails, or their MCP servers did not start, fall back to raw search and offer to install them: from GitKB 1.0.0, `curl -fsSL https://get.gitkb.com/install.sh | bash` installs `git-kb` with both extensions; otherwise put `git-kb-code` and `git-kb-semantic` from the release's `gitkb-code-<platform>.tar.gz` and `gitkb-semantic-<platform>.tar.gz` (https://github.com/gitkb/gitkb-releases/releases) on `PATH` beside `git-kb`.
 
 If code intelligence returns no results for code that exists, run:
 
