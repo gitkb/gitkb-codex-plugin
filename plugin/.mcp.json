@@ -15,6 +15,18 @@
         "ATC_ROOT",
         "ATC_CONFIG"
       ]
+    },
+    "gitkb-code": {
+      "command": "git-kb-code",
+      "args": [
+        "mcp"
+      ]
+    },
+    "gitkb-semantic": {
+      "command": "git-kb-semantic",
+      "args": [
+        "mcp"
+      ]
     }
   }
 }

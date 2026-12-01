@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git-kb hook codex"
+            "command": "git-kb code hook codeintel-enrich --harness codex"
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git-kb hook codex"
+            "command": "git-kb code hook codeintel-enrich --harness codex"
           }
         ]
       }
@@ -49,7 +49,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git-kb hook codex"
+            "command": "git-kb code hook codeintel-enrich --harness codex"
           }
         ]
       }

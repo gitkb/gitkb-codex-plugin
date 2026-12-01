@@ -1,6 +1,6 @@
 # GitKB for Codex
 
-GitKB gives Codex local code intelligence first: symbols, callers, callees, impact analysis, dead-code detection, semantic search, and service-edge queries through the `git-kb` CLI and MCP tools. Full GitKB setup adds the persistent knowledge graph for tasks, specs, decisions, architecture, and team sync.
+GitKB gives Codex local code intelligence first: symbols, callers, callees, impact analysis, dead-code detection, semantic search over KB documents, and service-edge queries through the `git-kb` CLI and MCP tools. Full GitKB setup adds the persistent knowledge graph for tasks, specs, decisions, architecture, and team sync.
 
 ## First Value
 
@@ -21,7 +21,7 @@ git-kb code callers "<symbol>" --json
 git-kb code callees "<symbol>" --json
 git-kb code impact path/to/file --json
 git-kb code dead --json
-git-kb ai semantic "query" --json
+git-kb semantic search "query" --json   # committed KB documents, not source code
 ```
 
 Raw text search remains appropriate for exact strings, logs, config, docs, generated output, snapshots, and one-off file checks.
@@ -36,7 +36,11 @@ brew install gitkb/tap/gitkb
 curl -fsSL https://get.gitkb.com/install.sh | bash
 ```
 
-If `git-kb` is missing, the plugin hooks fail open. Codex can still guide installation from the bundled skill.
+Both install `git-kb` with its `git-kb code` and `git-kb semantic` extensions
+(the `git-kb-code` and `git-kb-semantic` programs), which this plugin's hooks
+and MCP servers need. If `git-kb` or an extension is missing, the plugin hooks
+fail open and that MCP server does not start. Codex can still guide
+installation from the bundled skill.
 
 ## Optional Full KB Setup
 
@@ -47,13 +51,15 @@ git-kb init
 git-kb init codex
 ```
 
-`git-kb init codex` remains the source of truth for canonical repo-local GitKB Codex assets. This marketplace plugin is a thin wrapper that delegates hooks to `git-kb hook codex`.
+`git-kb init codex` remains the source of truth for canonical repo-local GitKB Codex assets. This marketplace plugin is a thin wrapper that delegates hooks to `git-kb hook codex` and `git-kb code hook codeintel-enrich --harness codex`, as `git-kb init codex` and `git-kb code init codex` write them.
 
 ## What This Plugin Ships
 
 - one focused code-intelligence skill;
-- Codex lifecycle hooks that call `git-kb hook codex`;
-- MCP configuration for `git-kb mcp`;
+- Codex safety hooks (`PreToolUse`, `PermissionRequest`) that call `git-kb hook codex`;
+- Codex guidance and search-enrichment hooks (`SessionStart`, `UserPromptSubmit`,
+  `PostToolUse`) that call `git-kb code hook codeintel-enrich --harness codex`;
+- MCP configuration for `git-kb mcp`, `git-kb-code mcp` and `git-kb-semantic mcp`;
 - inherited session activity context for the MCP process;
 - no vendored copy of the full canonical `git-kb init codex` skill set.
 
