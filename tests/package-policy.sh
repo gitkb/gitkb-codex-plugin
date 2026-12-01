@@ -31,11 +31,14 @@ jq -e '.skills == "./skills/"' plugin/.codex-plugin/plugin.json >/dev/null \
 jq -e '.mcpServers == "./.mcp.json"' plugin/.codex-plugin/plugin.json >/dev/null \
   || fail "plugin manifest must point at bundled MCP config"
 
-hook_commands=$(jq -r '.. | objects | select(.type? == "command") | .command' plugin/hooks/hooks.json)
-test -n "$hook_commands" || fail "expected command hooks"
-if echo "$hook_commands" | grep -v '^git-kb hook codex$' >/dev/null; then
-  fail "all hooks must delegate to git-kb hook codex"
-fi
+# Every event goes to core, which forwards the code events to git-kb-code and
+# fails open without it.
+hook_routes=$(jq -r '.hooks | to_entries[] | .key as $event
+  | .value[].hooks[] | select(.type == "command") | "\($event)=\(.command)"' plugin/hooks/hooks.json | sort)
+expected_routes=$(printf '%s=git-kb hook codex\n' \
+  PermissionRequest PostToolUse PreToolUse SessionStart UserPromptSubmit)
+test "$hook_routes" = "$expected_routes" \
+  || fail "every hook event must delegate to git-kb hook codex"
 
 if grep -R "gitkb-a[t]c\\|@personal" . \
   --exclude-dir=.git \

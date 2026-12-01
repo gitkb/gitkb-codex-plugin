@@ -18,7 +18,7 @@ class LaunchContract(unittest.TestCase):
     def test_parent_context_is_forwarded_by_name_only(self):
         """Require the activity/registry allowlist while rejecting fixed environment values."""
         config = json.loads((PLUGIN_ROOT / ".mcp.json").read_text())
-        self.assertEqual(set(config["mcpServers"]), {"gitkb"})
+        self.assertEqual(set(config["mcpServers"]), {"gitkb", "gitkb-code", "gitkb-semantic"})
         server = config["mcpServers"]["gitkb"]
         names = server["env_vars"]
         self.assertIsInstance(names, list)
@@ -29,12 +29,18 @@ class LaunchContract(unittest.TestCase):
         self.assertEqual(server["command"], "git-kb")
         self.assertEqual(server["args"], ["mcp"])
 
+    def test_extension_servers_match_their_own_registrations(self):
+        """Use the names and argv that `git-kb code init` and `git-kb semantic connect` write."""
+        servers = json.loads((PLUGIN_ROOT / ".mcp.json").read_text())["mcpServers"]
+        self.assertEqual(servers["gitkb-code"], {"command": "git-kb-code", "args": ["mcp"]})
+        self.assertEqual(servers["gitkb-semantic"], {"command": "git-kb-semantic", "args": ["mcp"]})
+
     def test_cache_version_changes_with_launch_contract(self):
         """Ensure the installable version cannot reuse either pre-fix cache entry."""
         manifest = json.loads((PLUGIN_ROOT / ".codex-plugin/plugin.json").read_text())
         version = tuple(int(part) for part in manifest["version"].split("."))
         self.assertEqual(len(version), 3)
-        self.assertGreaterEqual(version, (0, 1, 2), "old cache versions lack this contract")
+        self.assertGreaterEqual(version, (0, 1, 3), "old cache versions lack this contract")
         self.assertEqual(manifest["mcpServers"], "./.mcp.json")
 
 
