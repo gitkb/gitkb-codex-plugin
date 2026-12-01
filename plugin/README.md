@@ -36,18 +36,28 @@ brew install gitkb/tap/gitkb
 curl -fsSL https://get.gitkb.com/install.sh | bash
 ```
 
-The plugin needs GitKB 1.0.0 or later with its `git-kb code` and
-`git-kb semantic` extensions (the `git-kb-code` and `git-kb-semantic`
-programs) for its guidance hooks and code and semantic MCP servers. From
-1.0.0 the install script adds both. With an install of `git-kb` alone, put
-them on `PATH` beside it from the release's `gitkb-code-<platform>.tar.gz` and
-`gitkb-semantic-<platform>.tar.gz`. A missing extension's MCP server does not
-start. Codex can still guide installation from the bundled skill.
+The plugin needs `git-kb` on `PATH`: it runs every hook and the core MCP
+server.
 
-Code-search guidance in the hooks needs a `git-kb` release that forwards those
-events to `git-kb-code` (the next release after 1.0.0), and `git-kb-code`
-installed. With an older `git-kb`, without the extension, or without `git-kb`
-at all, those hooks print nothing and never block a prompt.
+**MCP servers.** The code and semantic MCP servers need GitKB 1.0.0 or later
+with its `git-kb code` and `git-kb semantic` extensions (the `git-kb-code` and
+`git-kb-semantic` programs). From 1.0.0 the install script adds both. With an
+install of `git-kb` alone, put them on `PATH` beside it from the release's
+`gitkb-code-<platform>.tar.gz` and `gitkb-semantic-<platform>.tar.gz`. A
+missing extension's MCP server does not start; the core `gitkb` server still
+does, and Codex can still guide installation from the bundled skill.
+
+**Hooks.** Every hook runs `git-kb hook codex`. What the code-search guidance
+events (`SessionStart`, `UserPromptSubmit`, `PostToolUse`) do depends on the
+installed core:
+
+- GitKB 0.2.19: `git-kb hook codex` still has its own built-in guidance.
+- GitKB 1.0.0: these three events are silent and never block.
+- A release with gitkb/gitkb-core#1767, plus `git-kb-code`: the guidance comes
+  from the extension. Without the extension these events are silent and never
+  block.
+- No `git-kb` on `PATH`: every hook command fails to start, and Codex reports
+  the failure. Install `git-kb` first.
 
 ## Optional Full KB Setup
 
@@ -79,7 +89,7 @@ When Codex runs through an ATC shim, the plugin forwards the parent's six
 Codex filters the MCP environment; installing a newer `git-kb` or `atc` binary
 alone does not update this plugin launch configuration.
 
-Install the updated plugin (`0.1.2`) from your marketplace and restart or resume
+Install the updated plugin (`0.1.3`) from your marketplace and restart or resume
 Codex through the ATC shim to start a new MCP process. Existing MCP processes keep
 the environment with which they started. Previously omitted activity records
 are not backfilled by this update.
