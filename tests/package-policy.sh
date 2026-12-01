@@ -31,17 +31,14 @@ jq -e '.skills == "./skills/"' plugin/.codex-plugin/plugin.json >/dev/null \
 jq -e '.mcpServers == "./.mcp.json"' plugin/.codex-plugin/plugin.json >/dev/null \
   || fail "plugin manifest must point at bundled MCP config"
 
-# Safety events stay on core; guidance and enrichment belong to the code extension.
+# Every event goes to core, which forwards the code events to git-kb-code and
+# fails open without it.
 hook_routes=$(jq -r '.hooks | to_entries[] | .key as $event
   | .value[].hooks[] | select(.type == "command") | "\($event)=\(.command)"' plugin/hooks/hooks.json | sort)
-expected_routes=$(printf '%s\n' \
-  "PermissionRequest=git-kb hook codex" \
-  "PostToolUse=git-kb code hook codeintel-enrich --harness codex" \
-  "PreToolUse=git-kb hook codex" \
-  "SessionStart=git-kb code hook codeintel-enrich --harness codex" \
-  "UserPromptSubmit=git-kb code hook codeintel-enrich --harness codex" | sort)
+expected_routes=$(printf '%s=git-kb hook codex\n' \
+  PermissionRequest PostToolUse PreToolUse SessionStart UserPromptSubmit)
 test "$hook_routes" = "$expected_routes" \
-  || fail "hooks must route safety events to git-kb hook codex and the rest to git-kb code hook codeintel-enrich --harness codex"
+  || fail "every hook event must delegate to git-kb hook codex"
 
 if grep -R "gitkb-a[t]c\\|@personal" . \
   --exclude-dir=.git \

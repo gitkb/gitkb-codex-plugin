@@ -44,6 +44,11 @@ them on `PATH` beside it from the release's `gitkb-code-<platform>.tar.gz` and
 `gitkb-semantic-<platform>.tar.gz`. A missing extension's MCP server does not
 start. Codex can still guide installation from the bundled skill.
 
+Code-search guidance in the hooks needs a `git-kb` release that forwards those
+events to `git-kb-code` (the next release after 1.0.0), and `git-kb-code`
+installed. With an older `git-kb`, without the extension, or without `git-kb`
+at all, those hooks print nothing and never block a prompt.
+
 ## Optional Full KB Setup
 
 When you want persistent tasks, project knowledge, sync, or the full repo-local Codex assets, initialize GitKB in the repo:
@@ -53,14 +58,15 @@ git-kb init
 git-kb init codex
 ```
 
-`git-kb init codex` remains the source of truth for canonical repo-local GitKB Codex assets. This marketplace plugin is a thin wrapper that delegates hooks to `git-kb hook codex` and `git-kb code hook codeintel-enrich --harness codex`, as `git-kb init codex` and `git-kb code init codex` write them.
+`git-kb init codex` remains the source of truth for canonical repo-local GitKB Codex assets. This marketplace plugin is a thin wrapper that delegates hooks to `git-kb hook codex`.
 
 ## What This Plugin Ships
 
 - one focused code-intelligence skill;
-- Codex safety hooks (`PreToolUse`, `PermissionRequest`) that call `git-kb hook codex`;
-- Codex guidance and search-enrichment hooks (`SessionStart`, `UserPromptSubmit`,
-  `PostToolUse`) that call `git-kb code hook codeintel-enrich --harness codex`;
+- Codex lifecycle hooks that call `git-kb hook codex`: safety checks on
+  `PreToolUse` and `PermissionRequest`, and code-search guidance on
+  `SessionStart`, `UserPromptSubmit` and `PostToolUse`, which core forwards to
+  `git-kb-code`;
 - MCP configuration for `git-kb mcp`, `git-kb-code mcp` and `git-kb-semantic mcp`;
 - inherited session activity context for the MCP process;
 - no vendored copy of the full canonical `git-kb init codex` skill set.
