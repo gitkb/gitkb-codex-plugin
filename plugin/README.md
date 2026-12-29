@@ -1,37 +1,39 @@
 # GitKB for Codex
 
-GitKB gives Codex local code intelligence first: symbols, callers, callees, impact analysis, dead-code detection, semantic search over KB documents, and service-edge queries through the `git-kb` CLI and MCP tools. Full GitKB setup adds the persistent knowledge graph for tasks, specs, decisions, architecture, and team sync.
+GitKB is the knowledge layer for your agents. It keeps a project's tasks, specs and decisions as versioned Markdown documents beside the code, so Codex starts each task knowing what earlier sessions, and your other agents, already worked out.
+
+It is a companion to Git, built for knowledge instead of code: documents have history, diffs and three-way merges, they link to each other and to commits, and they stay on your machine unless you choose to sync them.
 
 ## First Value
 
-Install the plugin, open a Git repo, and ask Codex about the code. A safe first
-prompt, which only reads the repository:
+Install the plugin, then give the project a knowledge base, once per repository:
+
+```bash
+git-kb init
+```
+
+That writes a `.kb/` directory in the repository. It needs no account and contacts nothing. Start a new Codex task. A safe first prompt, which only reads:
 
 ```text
-Use GitKB to list the symbols in one source file of this repo, then show what calls one of them.
+Show the GitKB board and tell me what is in flight.
 ```
 
 More to try:
 
+- "Write a task for adding rate limiting to the API, with acceptance criteria."
+- "Pick up the active task and tell me what is left."
+- "Record why we chose Postgres over SQLite as a decision."
+
+Start a new task later and ask what is in flight. The answer comes from the documents, not from a transcript.
+
+## Code questions
+
+GitKB also keeps a call graph of the repository, and it works before `git-kb init`:
+
 - "What calls `authenticate()`?"
 - "What's the blast radius of changing `src/auth.rs`?"
-- "Find likely dead code in this project."
-- "Index this repo with GitKB and summarize language support."
 
-Codex should prefer local commands such as:
-
-```bash
-git-kb code doctor --json
-git-kb code index
-git-kb code symbols --json
-git-kb code callers "<symbol>" --json
-git-kb code callees "<symbol>" --json
-git-kb code impact path/to/file --json
-git-kb code dead --json
-git-kb semantic search "query" --json   # committed KB documents, not source code
-```
-
-Raw text search remains appropriate for exact strings, logs, config, docs, generated output, snapshots, and one-off file checks.
+Codex uses `git-kb code symbols`, `callers`, `callees`, `impact` and `dead` with `--json`, or the matching `gitkb-code` MCP tools. Raw text search remains right for exact strings, logs, config and generated output.
 
 ## Prerequisites
 
@@ -80,7 +82,7 @@ git-kb init codex
 
 ## What This Plugin Ships
 
-- one focused code-intelligence skill;
+- a knowledge skill for the working habit, and a focused code-intelligence skill;
 - Codex lifecycle hooks that call `git-kb hook codex`: safety checks on
   `PreToolUse` and `PermissionRequest`, and code-search guidance on
   `SessionStart`, `UserPromptSubmit` and `PostToolUse`, which core forwards to
