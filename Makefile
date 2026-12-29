@@ -1,8 +1,12 @@
-.PHONY: all test test-integration lint lint-json lint-policy lint-codex diff-check release-check clean
+.PHONY: all test test-integration lint lint-json lint-policy lint-codex diff-check release-check directory-zip clean
 
 all: lint test
 
-test:
+directory-zip:
+	@python3 -B scripts/directory-zip.py
+
+test: directory-zip
+	@python3 -B tests/directory-zip.py
 	@tests/package-policy.sh
 	@python3 -B tests/mcp-contract.py plugin
 	@python3 -B tests/mcp-startup-unit.py
@@ -43,4 +47,4 @@ diff-check:
 release-check: lint test diff-check
 
 clean:
-	@echo "Nothing to clean."
+	rm -f dist/gitkb-openai-directory.zip

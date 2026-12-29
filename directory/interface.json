@@ -1,0 +1,10 @@
+{
+  "shortDescription": "The knowledge layer for agents",
+  "longDescription": "GitKB gives agents a shared knowledge layer. It keeps tasks, specs and decisions as versioned documents beside your code. Use the local git-kb CLI to review open work, record decisions and resume a task across sessions. The code intelligence skill can trace callers and assess changes with the GitKB code extension.",
+  "websiteURL": "https://gitkb.com",
+  "privacyPolicyURL": "https://gitkb.com/legal/privacy",
+  "termsOfServiceURL": "https://gitkb.com/legal/terms",
+  "supportURL": "https://github.com/gitkb/gitkb-codex-plugin/issues",
+  "logo": "./assets/logo.svg",
+  "composerIcon": "./assets/logo.svg"
+}
