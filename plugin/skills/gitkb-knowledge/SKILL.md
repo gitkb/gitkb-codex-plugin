@@ -16,7 +16,7 @@ git-kb --version   # is GitKB installed?
 git-kb info        # does this project have a knowledge base?
 ```
 
-- No `git-kb`: tell the user GitKB is not installed and point them to https://gitkb.com/docs/getting-started/quick-start/. Do not install it yourself.
+- No `git-kb`: GitKB is not installed. Tell the user and offer to install it: `brew install gitkb/tap/gitkb` (Homebrew, macOS or Linux); other ways are at https://gitkb.com/docs/getting-started/quick-start/. Run the install only when the user agrees.
 - `git-kb info` fails with `No gitkb knowledge base found`: the project has none. Offer to create one with `git-kb init`, and run it only when the user agrees. It writes a `.kb/` directory in the repository and contacts nothing. The `gitkb` MCP tools become available in the next task.
 
 Use the `gitkb` MCP tools when they are connected. The CLI does the same with `--json`.
