@@ -1,7 +1,7 @@
 {
   "name": "gitkb",
   "version": "0.1.3",
-  "description": "Codex hooks, skills, and MCP config for GitKB code-intelligence guidance.",
+  "description": "GitKB is the knowledge layer for your agents: tasks, specs and decisions kept as versioned documents beside your code, shared by every agent and session.",
   "author": {
     "name": "GitKB",
     "url": "https://gitkb.com"
@@ -11,26 +11,28 @@
   "license": "MIT",
   "keywords": [
     "gitkb",
-    "codex",
-    "hooks",
+    "knowledge-base",
+    "tasks",
+    "specs",
+    "agent-memory",
     "mcp",
-    "code-intelligence"
+    "codex"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "GitKB",
-    "shortDescription": "GitKB code-intelligence guidance for Codex sessions.",
-    "longDescription": "Installs Codex hooks, a GitKB code-intelligence skill, and MCP configuration so Codex can prefer GitKB's AST-backed callers, callees, symbols, impact, and semantic tools when exploring code relationships.",
+    "shortDescription": "The knowledge layer for your agents: tasks, specs and decisions beside your code.",
+    "longDescription": "GitKB keeps a project's tasks, specs and decisions as versioned documents in the repository, so Codex starts each task knowing what earlier sessions and other agents already worked out. This plugin adds the GitKB MCP servers, a skill for the working habit (read what the project knows, write the task first, record decisions, commit before stopping), a call-graph skill for code questions, and hooks that deny four destructive shell commands.",
     "developerName": "GitKB",
     "category": "Productivity",
     "capabilities": [
       "Write"
     ],
     "defaultPrompt": [
-      "Find callers of this function with GitKB.",
-      "Assess this file's blast radius.",
-      "Find definitions and references for this symbol."
+      "Show the GitKB board and tell me what is in flight.",
+      "Write a GitKB task for this work, with acceptance criteria.",
+      "Pick up the active task and tell me what is left."
     ]
   }
 }
